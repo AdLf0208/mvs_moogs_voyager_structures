@@ -1,0 +1,20 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_9/cathedral/base/base",
+        "locations": {
+          "1.21-1.21.4": "mvs:1_21_0/cathedral/base/base",
+          "1.21.5-1.21.8": "mvs:1_21_5/cathedral/base/base",
+          "1.21.9-26.3": "mvs:1_21_9/cathedral/base/base"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:cathedral/temp"
+}

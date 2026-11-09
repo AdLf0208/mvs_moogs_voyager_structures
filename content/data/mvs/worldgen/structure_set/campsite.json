@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 818985846,
+    "separation": 50,
+    "spacing": 61,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:campsite",
+      "weight": 1
+    }
+  ]
+}

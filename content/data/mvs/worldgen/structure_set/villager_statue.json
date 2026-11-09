@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 766987854,
+    "separation": 66,
+    "spacing": 92,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:villager_statue",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/nature/floating_islands",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/nature/floating_islands"
+        },
+        "processors": "mvs:blue_to_water",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:floating_islands"
+}

@@ -1,0 +1,20 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_9/houses/azelea_house",
+        "locations": {
+          "1.21-1.21.3": "mvs:1_21_0/houses/azelea_house",
+          "1.21.4-1.21.8": "mvs:1_21_4/houses/azelea_house",
+          "1.21.9-26.3": "mvs:1_21_9/houses/azelea_house"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:azelea_house/start_pool"
+}

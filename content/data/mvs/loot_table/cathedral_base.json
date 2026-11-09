@@ -1,0 +1,43 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minecraft:brown_wool",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:oak_planks",
+          "type": "minecraft:item",
+          "weight": 6
+        },
+        {
+          "name": "minecraft:cobweb",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:candle",
+          "type": "minecraft:item",
+          "weight": 4
+        },
+        {
+          "name": "minecraft:book",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:paper",
+          "type": "minecraft:item",
+          "weight": 6
+        }
+      ],
+      "rolls": {
+        "max": 8,
+        "min": 4,
+        "type": "minecraft:uniform"
+      }
+    }
+  ]
+}

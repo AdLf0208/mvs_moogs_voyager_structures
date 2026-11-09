@@ -1,0 +1,19 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_9/well/wells/acacia_well",
+        "locations": {
+          "1.21-1.21.8": "mvs:1_21_0/well/wells/acacia_well",
+          "1.21.9-26.3": "mvs:1_21_9/well/wells/acacia_well"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:acacia_well/start_pool"
+}

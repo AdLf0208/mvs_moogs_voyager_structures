@@ -1,0 +1,18 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/ocean_tower",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/ocean_tower"
+        },
+        "processors": "mvs:ocean_tower",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:ocean_tower_start_pool"
+}

@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 299909574,
+    "separation": 28,
+    "spacing": 31,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:horse_campsite",
+      "weight": 1
+    }
+  ]
+}

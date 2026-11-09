@@ -1,0 +1,26 @@
+{
+  "biomes": "#c:is_ocean",
+  "horizon:enhanced_terrain_adaptation": {
+    "bottom": "none",
+    "kernel_distance": 0,
+    "kernel_size": 0,
+    "rigid_junctions": false,
+    "top": "none"
+  },
+  "horizon:piece_limited": {
+    "library": "moogs"
+  },
+  "horizon:start_checks": {
+    "biome_radius": 3
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 1,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": -1
+  },
+  "start_pool": "mvs:other/small_ship/start_pool",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "type": "minecraft:jigsaw"
+}

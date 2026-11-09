@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 566588121,
+    "separation": 50,
+    "spacing": 91,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:log_ruin",
+      "weight": 1
+    }
+  ]
+}

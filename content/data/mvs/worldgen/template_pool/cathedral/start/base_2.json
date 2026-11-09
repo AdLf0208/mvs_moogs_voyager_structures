@@ -1,0 +1,19 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_9/cathedral/base/bottom",
+        "locations": {
+          "1.21-1.21.8": "mvs:1_21_0/cathedral/base/bottom",
+          "1.21.9-26.3": "mvs:1_21_9/cathedral/base/bottom"
+        },
+        "processors": "mvs:spawners/zombie",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "start"
+}

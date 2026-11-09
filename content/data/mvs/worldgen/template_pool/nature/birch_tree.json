@@ -1,0 +1,30 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/nature/medium_birch_tree",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/nature/medium_birch_tree"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/nature/small_birch_tree",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/nature/small_birch_tree"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:birch_tree"
+}

@@ -1,0 +1,18 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/houses/small_igloo_lower",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/houses/small_igloo_lower"
+        },
+        "processors": "mvs:spawners/stray",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:small_igloo/side_pool"
+}

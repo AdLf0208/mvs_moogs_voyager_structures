@@ -1,0 +1,19 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_5/sunzi_gate",
+        "locations": {
+          "1.21-1.21.4": "mvs:1_21_0/sunzi_gate",
+          "1.21.5-26.3": "mvs:1_21_5/sunzi_gate"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:sunzi_gate/start_pool"
+}

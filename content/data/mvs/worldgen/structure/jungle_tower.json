@@ -1,0 +1,30 @@
+{
+  "biomes": "#c:is_jungle",
+  "horizon:enhanced_terrain_adaptation": {
+    "bottom": "none",
+    "kernel_distance": 0,
+    "kernel_size": 0,
+    "rigid_junctions": false,
+    "top": "none"
+  },
+  "horizon:piece_limited": {
+    "library": "moogs",
+    "no_liquid": true
+  },
+  "horizon:start_checks": {
+    "biome_radius": 3,
+    "liquid": "top",
+    "terrain_radius": 1,
+    "terrain_range": 7
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 4,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "mvs:jungle_tower/temp",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "type": "minecraft:jigsaw"
+}

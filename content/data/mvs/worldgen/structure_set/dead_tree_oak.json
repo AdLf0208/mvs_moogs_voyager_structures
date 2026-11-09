@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 982736454,
+    "separation": 40,
+    "spacing": 46,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:dead_tree_oak",
+      "weight": 1
+    }
+  ]
+}

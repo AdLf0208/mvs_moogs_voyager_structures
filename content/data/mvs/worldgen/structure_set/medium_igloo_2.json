@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 665458765,
+    "separation": 43,
+    "spacing": 51,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:medium_igloo_2",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 700,
+    "salt": 533652584,
+    "separation": 132,
+    "spacing": 158,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:jungle_tower",
+      "weight": 1
+    }
+  ]
+}

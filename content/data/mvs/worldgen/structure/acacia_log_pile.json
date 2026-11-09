@@ -1,0 +1,27 @@
+{
+  "biomes": "#c:is_savanna",
+  "horizon:enhanced_terrain_adaptation": {
+    "bottom": "none",
+    "kernel_distance": 0,
+    "kernel_size": 0,
+    "rigid_junctions": false,
+    "top": "none"
+  },
+  "horizon:piece_limited": {
+    "library": "moogs",
+    "no_liquid": true
+  },
+  "horizon:start_checks": {
+    "liquid": "top"
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 1,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "mvs:log_pile/acacia_log_pile/start_pool",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "type": "minecraft:jigsaw"
+}
