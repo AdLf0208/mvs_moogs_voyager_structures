@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 882971107,
+    "separation": 21,
+    "spacing": 43,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:snowy_fossil",
+      "weight": 1
+    }
+  ]
+}

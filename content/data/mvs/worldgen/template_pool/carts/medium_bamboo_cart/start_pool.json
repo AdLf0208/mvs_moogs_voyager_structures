@@ -1,0 +1,19 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_5/carts/medium_bamboo_cart",
+        "locations": {
+          "1.21-1.21.4": "mvs:1_21_0/carts/medium_bamboo_cart",
+          "1.21.5-26.3": "mvs:1_21_5/carts/medium_bamboo_cart"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:medium_bamboo_cart/start_pool"
+}

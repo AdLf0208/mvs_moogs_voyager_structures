@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 236987451,
+    "separation": 13,
+    "spacing": 53,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:desert_pump",
+      "weight": 1
+    }
+  ]
+}

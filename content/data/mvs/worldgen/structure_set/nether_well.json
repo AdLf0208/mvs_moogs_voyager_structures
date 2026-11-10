@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 298952413,
+    "separation": 50,
+    "spacing": 79,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:nether_well",
+      "weight": 1
+    }
+  ]
+}

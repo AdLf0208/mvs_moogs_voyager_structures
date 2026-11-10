@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 935284716,
+    "separation": 53,
+    "spacing": 73,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:prismarine_house_2",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "name": "minecraft:red_mushroom",
+          "type": "minecraft:item",
+          "weight": 10
+        },
+        {
+          "name": "minecraft:brown_mushroom",
+          "type": "minecraft:item",
+          "weight": 7
+        },
+        {
+          "name": "minecraft:red_tulip",
+          "type": "minecraft:item",
+          "weight": 6
+        },
+        {
+          "name": "minecraft:white_tulip",
+          "type": "minecraft:item",
+          "weight": 4
+        },
+        {
+          "name": "minecraft:sea_pickle",
+          "type": "minecraft:item",
+          "weight": 3
+        }
+      ],
+      "rolls": {
+        "max": 8,
+        "min": 1,
+        "type": "minecraft:uniform"
+      }
+    },
+    {
+      "entries": [
+        {
+          "modifier": [
+            {
+              "count": {
+                "max": 2,
+                "min": 0,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:raw_gold",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": {
+        "max": 2,
+        "min": 0,
+        "type": "minecraft:uniform"
+      }
+    }
+  ],
+  "type": "minecraft:chest"
+}

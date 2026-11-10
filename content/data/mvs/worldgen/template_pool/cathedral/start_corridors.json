@@ -1,0 +1,94 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_9/cathedral/start_corridors/corridor_1",
+        "locations": {
+          "1.21-1.21.8": "mvs:1_21_0/cathedral/start_corridors/corridor_1",
+          "1.21.9-26.3": "mvs:1_21_9/cathedral/start_corridors/corridor_1"
+        },
+        "processors": "mvs:cathedral",
+        "projection": "rigid"
+      },
+      "weight": 8
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_9/cathedral/start_corridors/corridor_2",
+        "locations": {
+          "1.21-1.21.8": "mvs:1_21_0/cathedral/start_corridors/corridor_2",
+          "1.21.9-26.3": "mvs:1_21_9/cathedral/start_corridors/corridor_2"
+        },
+        "processors": "mvs:cathedral",
+        "projection": "rigid"
+      },
+      "weight": 12
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_9/cathedral/start_corridors/corridor_3",
+        "locations": {
+          "1.21-1.21.8": "mvs:1_21_0/cathedral/start_corridors/corridor_3",
+          "1.21.9-26.3": "mvs:1_21_9/cathedral/start_corridors/corridor_3"
+        },
+        "processors": "mvs:cathedral",
+        "projection": "rigid"
+      },
+      "weight": 3
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_9/cathedral/start_corridors/corridor_4",
+        "locations": {
+          "1.21-1.21.8": "mvs:1_21_0/cathedral/start_corridors/corridor_4",
+          "1.21.9-26.3": "mvs:1_21_9/cathedral/start_corridors/corridor_4"
+        },
+        "processors": "mvs:cathedral",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/cathedral/start_corridors/corridor_7",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/cathedral/start_corridors/corridor_7"
+        },
+        "processors": "mvs:cathedral",
+        "projection": "rigid"
+      },
+      "weight": 10
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/cathedral/start_corridors/corridor_8",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/cathedral/start_corridors/corridor_8"
+        },
+        "processors": "mvs:cathedral",
+        "projection": "rigid"
+      },
+      "weight": 12
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/cathedral/start_corridors/corridor_9",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/cathedral/start_corridors/corridor_9"
+        },
+        "processors": "mvs:cathedral",
+        "projection": "rigid"
+      },
+      "weight": 10
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "start_corridors"
+}

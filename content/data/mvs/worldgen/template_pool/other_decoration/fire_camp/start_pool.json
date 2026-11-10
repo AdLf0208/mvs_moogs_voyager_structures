@@ -1,0 +1,18 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/other_decoration/fire_camp",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/other_decoration/fire_camp"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:fire_camp/start_pool"
+}

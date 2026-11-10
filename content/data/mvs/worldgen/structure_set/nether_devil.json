@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 513238798,
+    "separation": 26,
+    "spacing": 106,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:nether_devil",
+      "weight": 1
+    }
+  ]
+}

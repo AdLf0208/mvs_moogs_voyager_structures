@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 299865321,
+    "separation": 63,
+    "spacing": 112,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:rare_well",
+      "weight": 1
+    }
+  ]
+}

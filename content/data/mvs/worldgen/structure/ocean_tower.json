@@ -1,0 +1,45 @@
+{
+  "biomes": "#c:is_ocean",
+  "horizon:enhanced_terrain_adaptation": {
+    "bottom": "none",
+    "kernel_distance": 0,
+    "kernel_size": 0,
+    "rigid_junctions": false,
+    "top": "none"
+  },
+  "horizon:piece_limited": {
+    "burying": "average_land",
+    "library": "moogs",
+    "max_y": 41,
+    "min_y": 0
+  },
+  "horizon:start_checks": {
+    "biome_radius": 4,
+    "max_y": 41,
+    "min_y": 0,
+    "terrain_radius": 2,
+    "terrain_range": 5
+  },
+  "project_start_to_heightmap": "OCEAN_FLOOR_WG",
+  "size": 1,
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "maxCount": 6,
+          "minCount": 2,
+          "type": "minecraft:guardian",
+          "weight": 10
+        }
+      ]
+    }
+  },
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "mvs:ocean_tower_start_pool",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "type": "minecraft:jigsaw"
+}

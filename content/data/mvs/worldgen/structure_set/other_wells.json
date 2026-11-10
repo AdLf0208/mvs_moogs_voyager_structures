@@ -1,0 +1,67 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 336692254,
+    "separation": 30,
+    "spacing": 40,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:small_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:small_copper_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:small_tower_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:rare_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:rocky_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:oak_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:birch_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:dark_oak_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:spruce_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:jungle_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:acacia_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:desert_well",
+      "weight": 1
+    },
+    {
+      "structure": "mvs:snowy_well",
+      "weight": 1
+    }
+  ]
+}

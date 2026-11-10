@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 749523165,
+    "separation": 20,
+    "spacing": 56,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:bee_dome",
+      "weight": 1
+    }
+  ]
+}

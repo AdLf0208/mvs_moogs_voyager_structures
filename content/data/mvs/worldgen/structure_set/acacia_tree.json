@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 433547658,
+    "separation": 21,
+    "spacing": 30,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:acacia_tree",
+      "weight": 1
+    }
+  ]
+}

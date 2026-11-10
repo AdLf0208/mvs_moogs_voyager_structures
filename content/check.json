@@ -1,0 +1,26 @@
+{
+  "mod_id": "mvs",
+  "name": "MoogsVoyagerStructures",
+  "version": "5.1.3",
+  "loader": "neoforge",
+  "license": "GNU Lesser General Public License v3.0",
+  "verdict": "works",
+  "summary": "Content only: 32 loot tables, 784 worldgen files port.",
+  "ports": [
+    "32 loot tables",
+    "784 worldgen files"
+  ],
+  "skipped": [],
+  "depends": [
+    "moogs_structures"
+  ],
+  "namespaces": [
+    "mvs"
+  ],
+  "code": {
+    "classes": 0,
+    "features": {},
+    "events": [],
+    "examples": {}
+  }
+}

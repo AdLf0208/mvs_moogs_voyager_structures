@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 400,
+    "salt": 495878745,
+    "separation": 63,
+    "spacing": 125,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:floating_islands",
+      "weight": 1
+    }
+  ]
+}

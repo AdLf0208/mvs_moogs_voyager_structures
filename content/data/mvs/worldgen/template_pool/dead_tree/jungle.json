@@ -1,0 +1,30 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/dead_tree/jungle",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/dead_tree/jungle"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "mvs:1_21_0/dead_tree/jungle_trunk",
+        "locations": {
+          "1.21-26.3": "mvs:1_21_0/dead_tree/jungle_trunk"
+        },
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "name": "mvs:jungle"
+}

@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 622547878,
+    "separation": 33,
+    "spacing": 129,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:small_swamp_house",
+      "weight": 1
+    }
+  ]
+}

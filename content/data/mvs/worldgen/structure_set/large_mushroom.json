@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "horizon:min_distance_from_world_origin": 150,
+    "salt": 569543265,
+    "separation": 59,
+    "spacing": 162,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mvs:large_mushroom",
+      "weight": 1
+    }
+  ]
+}
