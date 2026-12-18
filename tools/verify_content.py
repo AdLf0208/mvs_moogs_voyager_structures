@@ -26,11 +26,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nbt  # noqa: E402
 
 PORT = Path(__file__).resolve().parent.parent
-DEFAULT_JAR = (
-    PORT.parent / "_shared/carry-work/mvs/MoogsVoyagerStructures-universal-1.21-5.1.3.jar"
-)
+JAR_NAME = "MoogsVoyagerStructures-universal-1.21-5.1.3.jar"
+
+
+def _default_jar() -> Path:
+    """The ATM10 jar: the campaign carry-work copy, or the hosted runner's fetch paths.
+
+    The hosted workflow caches the jar under the workspace's parent `_shared/`
+    tree (or `ports/_shared/licence-cache`), where the port root is the repo
+    root, so a single hard-coded campaign path would miss it there.
+    """
+    candidates = [
+        Path(os.environ["MVS_JAR"]) if os.environ.get("MVS_JAR") else None,
+        PORT.parent / "_shared/carry-work/mvs" / JAR_NAME,
+        PORT.parent / "_shared/carry-work/mvs/jars" / JAR_NAME,
+        PORT.parent / "_shared/licence-cache" / JAR_NAME,
+        PORT / "ports/_shared/licence-cache" / JAR_NAME,
+    ]
+    for candidate in candidates:
+        if candidate is not None and candidate.is_file():
+            return candidate
+    return PORT.parent / "_shared/carry-work/mvs" / JAR_NAME
+
+
+DEFAULT_JAR = _default_jar()
 DEFAULT_CONTENT = PORT / "content"
-DEFAULT_RES = Path(os.environ.get("HORIZON_RES", ".local/horizon-client/26.3"))
+DEFAULT_RES = Path("/home/adlf/Desktop/horizon/.local/horizon-client/26.3")
 
 WORLDGEN = ["structure", "structure_set", "template_pool", "processor_list"]
 MOOGS_SPACING = 1.65

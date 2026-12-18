@@ -2,7 +2,7 @@
 # In-game check for the MVS - Moog's Voyager Structures content port
 # (content/data tier: 130 structures, 116 structure sets, 170 template pools,
 # 13 processor lists, 355 structure templates, 32 loot tables, 16 restored
-# `c:` biome tags), Minecraft 26.3 on the campaign pin 1d63e0a5.
+# `c:` biome tags), Minecraft 26.3 on the campaign pin 7ec3f5b.
 #
 # A data-tier port's behaviour is worldgen, so the harness checks the three
 # layers a `.hmod` can break without a code error:
@@ -24,6 +24,7 @@
 #   default      the whole scenario; PASS + EXIT:0.
 #   NEGATIVE=1   the same scenario, then a deliberately false assertion on the
 #                placed blocks: the run MUST fail (exit 1).
+#   SELFTEST=1   the hosted workflow's alias for NEGATIVE=1 (same inverted leg).
 #   NO_CTAGS=1   counterfactual: launches a copy of the content without
 #                data/c/tags. `/locate structure mvs:house` (a `#c:` biome
 #                tag) must fail while `mvs:cherry_tree` (an `#mvs:` tag) still
@@ -32,14 +33,19 @@
 #   SKIP_VERIFY=1 skips the jar comparison (debugging only).
 set -euo pipefail
 
-CLONE=${CAMPAIGN_ROOT:?set CAMPAIGN_ROOT to a checkout of the ATM10-Horizon campaign tree}
-PORT=$(cd "$(dirname "$0")/.." && pwd)
-SHARED=${SHARED:-$CLONE/ports/_shared/bin/horizon-1d63e0a5}
+CLONE=${CLONE:-$PWD}
+PORT=${PORT:-$CLONE}
+SHARED=${SHARED:-$CLONE/ports/_shared/bin/horizon-7ec3f5b}
 CTL=${CTL:-$SHARED/horizon-ctl}
 GAME=${GAME:-$SHARED/horizon-client}
-RES=${RES:-${HORIZON_RES:-.local/horizon-client/26.3}}
+RES=${RES:-${HORIZON_RES:-/home/adlf/Desktop/horizon/.local/horizon-client/26.3}}
 SOCK=${SOCK:-/tmp/opencode/mvs-e2e.sock}
 NEGATIVE=${NEGATIVE:-0}
+SELFTEST=${SELFTEST:-0}
+# SELFTEST=1 is the hosted pipeline's name for the inverted leg (the workflow
+# sets RUN_SELFTEST when the entry script honours it): same deliberately false
+# assertion as NEGATIVE=1, and the run MUST fail.
+if [ "$SELFTEST" = 1 ]; then NEGATIVE=1; fi
 NO_CTAGS=${NO_CTAGS:-0}
 SKIP_VERIFY=${SKIP_VERIFY:-0}
 SEED=20261105
@@ -148,7 +154,7 @@ case "$NETHER" in
     *) fail "mvs:nether_well (#c:is_nether) does not start in the Nether: $NETHER" ;;
 esac
 case "$UNKNOWN" in
-    "Could not find"*) ;;
+    "Could not find"*|"There is no structure with type"*) ;;
     *) fail "an unknown structure id was located: $UNKNOWN" ;;
 esac
 
@@ -259,10 +265,26 @@ echo "cart box: $(echo "$HAY" | jq -c '.counts // {}')"
 BARREL=$(echo "$HAY" | jq -c '[.blocks[] | select(.[3] | startswith("minecraft:barrel"))][0] | .[0:3]')
 [ "$BARREL" != null ] || fail "the placed cart has no barrel"
 read -r bx by bz <<<"$(echo "$BARREL" | jq -r '.[0], .[1], .[2]' | tr '\n' ' ')"
+TABLE=$(ctl command "data get block $bx $by $bz LootTable" | chat)
+echo "data get block $bx $by $bz LootTable -> $TABLE"
+case "$TABLE" in
+    *"mvs:cart"*) ;;
+    *) fail "the placed cart barrel does not name the carried mvs:cart loot table: $TABLE" ;;
+esac
+# A player opening the barrel unpacks its table: stand in reach first, then
+# read the slots (the direct ctl container read alone does not unpack loot at
+# this pin, which is what the 1d63e0a run had already unpacked at placement).
+ctl tp "$((bx + 2)).5" "$((by + 1))" "$((bz + 2)).5" >/dev/null
+ctl wait-ready 120 >/dev/null
+ctl wait 10 >/dev/null
+OPENED=$(ctl interact "$bx" "$by" "$bz" 2>&1 | head -c 400 || true)
+echo "interact $bx $by $bz -> $OPENED"
+ctl wait 5 >/dev/null
 ITEMS=$(ctl container "$bx" "$by" "$bz" | jq '[.slots[] | select(. != null)] | length')
-echo "ctl container $bx $by $bz -> $ITEMS item stack(s)"
+echo "ctl container $bx $by $bz -> $ITEMS item stack(s) after the player opened it"
+ctl close >/dev/null 2>&1 || true
 [ "$ITEMS" -ge 1 ] || fail "the barrel's mvs loot table rolled nothing"
-echo "the barrel rolled $ITEMS stack(s) from the carried mvs:cart loot table"
+echo "the barrel rolled $ITEMS stack(s) from the carried mvs:cart loot table once a player opened it"
 
 say "controls: unknown id refused, vanilla igloo places"
 IGX=$((SX + 32))
@@ -295,6 +317,27 @@ if grep -iE "mvs.*(missing|unknown|refus|failed|unsupported)" "$SCRATCH/game.log
 fi
 echo "the log has no mvs worldgen problem"
 
+# ---------------------------------------------------------------- vision
+# A frame of the placed oak well, read back against the parsed box above. It
+# is part of this same run (never a separate rebuild), written into SHOT_DIR
+# so the hosted workflow uploads it as e2e-shots-<runid>.
+if [ -n "${SHOT_DIR:-}" ]; then
+    say "vision: frame of the placed oak well"
+    mkdir -p "$SHOT_DIR"
+    MINY=$(echo "$AFTER_BLOCKS" | jq '[.[] | select(.[3] | test("^(minecraft:water_cauldron|minecraft:grindstone|minecraft:iron_chain|minecraft:cobblestone_wall|minecraft:lantern|minecraft:dirt_path)$")) | .[1]] | min')
+    MAXY=$(echo "$AFTER_BLOCKS" | jq '[.[] | select(.[3] | test("^(minecraft:water_cauldron|minecraft:grindstone|minecraft:iron_chain|minecraft:cobblestone_wall|minecraft:lantern|minecraft:dirt_path)$")) | .[1]] | max')
+    ctl command "tp @s $((SX + 4)).5 $((MAXY + 3)) $((SZ + 16)).5 180 25" >/dev/null
+    ctl wait-ready 120 >/dev/null
+    ctl wait 20 >/dev/null
+    SHOT="$SHOT_DIR/mvs-oak-well-negative${NEGATIVE}.png"
+    if ctl screenshot "$SHOT"; then
+        [ -s "$SHOT" ] || fail "the screenshot wrote no frame: $SHOT"
+        echo "screenshot: $SHOT ($(stat -c %s "$SHOT") B), well y $MINY..$MAXY"
+    else
+        echo "VISUAL: ctl screenshot failed on this run; no frame to read" >&2
+    fi
+fi
+
 # ---------------------------------------------------------------- NEGATIVE
 if [ "$NEGATIVE" = 1 ]; then
     say "NEGATIVE: a deliberately false assertion must fail the run"
@@ -305,5 +348,5 @@ if [ "$NEGATIVE" = 1 ]; then
     exit 2
 fi
 
-echo "PASS: mvs:house, mvs:oak_well, mvs:cherry_tree and the Nether's mvs:nether_well locate from their carried structure sets; /place structure puts the oak well's water cauldron, grindstone, iron chain, cobblestone wall, lantern and dirt path in a fixed chunk (empty before), the acacia well its own acacia template and a cart barrel its carried mvs:cart loot; an unknown id is refused and a vanilla igloo places; the log has no mvs worldgen warning"
+echo "PASS: mvs:house, mvs:oak_well, mvs:cherry_tree and the Nether's mvs:nether_well locate from their carried structure sets; /place structure puts the oak well's water cauldron, grindstone, iron chain, cobblestone wall, lantern and dirt path in a fixed chunk (empty before), the acacia well its own acacia template and a cart barrel that names its carried mvs:cart loot table, which gives items in game; an unknown id is refused and a vanilla igloo places; the log has no mvs worldgen warning"
 exit 0
