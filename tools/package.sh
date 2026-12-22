@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Package the delivered artifacts from the current sources at the campaign pin:
+#  - the `.hmod` in `content/`, built and checked by the pin's own
+#    `cargo-horizon-mod` (the same code the registry runs), when content-bearing;
 #  - the source-only `.hnmod` in the port root (`tools/package.py`, deterministic),
 #    when the bundle has a `mixins/<id>/horizon-mixin.toml`;
-#  - the `.hmod` in `content/`, built and checked by the pin's own
-#    `cargo-horizon-mod` (the same code the registry runs), when the port is
-#    content-bearing.
+#  - for a split content+code port, the built `.hmod` is carried inside the bundle
+#    at `mixins/<id>/data/<id>-content.hmod` (the AE2 pattern), so the one
+#    `.hnmod` installs both halves.
 # Run inside a build slot (it compiles the packaging tool):
 #   ports/tools/build-slot.sh run --job <id>-pack --port ports/<id> \
 #       --step package -- env CARGO_INCREMENTAL=0 tools/package.sh
@@ -18,22 +20,36 @@ LOGS=$PORT/target/ladder
 mkdir -p "$LOGS"
 cd "$PORT"
 
-if [ -f "$PORT/mixins/$ID/horizon-mixin.toml" ]; then
-    python3 tools/package.py | tee "$LOGS/package-hnmod.log"
-    for f in target/"$ID"-*.hnmod; do cp "$f" "$ID.hnmod"; done
-fi
-
+HAVE_CONTENT=0
 if [ -f "$PORT/content/horizon-mod.toml" ]; then
+    HAVE_CONTENT=1
     CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$PORT/target/carry-tools}
     export CARGO_TARGET_DIR
     (cd content && cargo run --locked --offline --quiet \
         --manifest-path "$HORIZON/crates/cargo-horizon-mod/Cargo.toml" -- horizon-mod build) \
         2>&1 | tee "$LOGS/package-hmod.log"
-    mkdir -p "content"
     cp "content/target/horizon-mod/$ID.hmod" "content/$ID.hmod"
+    # `cargo-horizon-mod` packs `horizon-mod.toml` + assets/data only, so the licence notice
+    # is injected into the delivered archive: the content reader ignores a root `LICENSE*`
+    # and a downloaded copy then carries the notice it is distributed under. The recorded
+    # entries make the result independent of this machine's zlib (exactly the registry file).
+    if [ -f tools/notice-entries.json ]; then
+        python3 tools/notice.py --recorded tools/notice-entries.json --expect-recorded \
+            "content/$ID.hmod" | tee -a "$LOGS/package-hmod.log"
+    else
+        python3 tools/notice.py "content/$ID.hmod" | tee -a "$LOGS/package-hmod.log"
+    fi
     (cd content && cargo run --locked --offline --quiet \
         --manifest-path "$HORIZON/crates/cargo-horizon-mod/Cargo.toml" -- horizon-mod check "$ID.hmod") \
         2>&1 | tee -a "$LOGS/package-hmod.log"
+fi
+
+if [ -f "$PORT/mixins/$ID/horizon-mixin.toml" ]; then
+    if [ "$HAVE_CONTENT" = 1 ]; then
+        mkdir -p "mixins/$ID/data"
+        cp "content/$ID.hmod" "mixins/$ID/data/$ID-content.hmod"
+    fi
+    python3 tools/package.py | tee "$LOGS/package-hnmod.log"
 fi
 
 echo "== artifacts =="

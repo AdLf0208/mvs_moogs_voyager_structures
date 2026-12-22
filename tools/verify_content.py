@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import collections
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -26,11 +27,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nbt  # noqa: E402
 
 PORT = Path(__file__).resolve().parent.parent
-DEFAULT_JAR = (
-    PORT.parent / "_shared/carry-work/mvs/MoogsVoyagerStructures-universal-1.21-5.1.3.jar"
-)
+JAR_NAME = "MoogsVoyagerStructures-universal-1.21-5.1.3.jar"
+
+
+def _default_jar() -> Path:
+    """The ATM10 jar: the campaign carry-work copy, or the hosted runner's fetch paths.
+
+    The hosted workflow caches the jar under the workspace's parent `_shared/`
+    tree (or `ports/_shared/licence-cache`), where the port root is the repo
+    root, so a single hard-coded campaign path would miss it there.
+    """
+    candidates = [
+        Path(os.environ["MVS_JAR"]) if os.environ.get("MVS_JAR") else None,
+        PORT.parent / "_shared/carry-work/mvs" / JAR_NAME,
+        PORT.parent / "_shared/carry-work/mvs/jars" / JAR_NAME,
+        PORT.parent / "_shared/licence-cache" / JAR_NAME,
+        PORT / "ports/_shared/licence-cache" / JAR_NAME,
+    ]
+    for candidate in candidates:
+        if candidate is not None and candidate.is_file():
+            return candidate
+    return PORT.parent / "_shared/carry-work/mvs" / JAR_NAME
+
+
+DEFAULT_JAR = _default_jar()
 DEFAULT_CONTENT = PORT / "content"
-DEFAULT_RES = Path(os.environ.get("HORIZON_RES", ".local/horizon-client/26.3"))
+DEFAULT_RES = Path("/home/adlf/Desktop/horizon/.local/horizon-client/26.3")
 
 WORLDGEN = ["structure", "structure_set", "template_pool", "processor_list"]
 MOOGS_SPACING = 1.65
@@ -302,6 +324,23 @@ class Verifier:
             self.ok("processor lists: 8 spawner processors carried as horizon:spawner_mobs")
         else:
             self.fail(f"expected 8 spawner processors carried, found {spawners}")
+        self.spawner_processor("spawners/pillager.json")
+
+    def spawner_processor(self, rel: str) -> None:
+        """The carried spawner processor keeps the jar's mob and six fields exactly."""
+        jar = self.jar_json(f"data/mvs/worldgen/processor_list/{rel}")["processors"][0]
+        carried = self.content_json(f"data/mvs/worldgen/processor_list/{rel}")["processors"][0]
+        want_mobs = [{"entity": {"id": mob["entity"]}, "weight": mob["weight"]}
+                     for mob in jar["weighted_entities"]]
+        checks = [("mobs", carried.get("mobs"), want_mobs)]
+        for key in ("min_spawn_delay", "max_spawn_delay", "spawn_count",
+                    "max_nearby_entities", "required_player_range", "spawn_range"):
+            checks.append((key, carried.get(key), jar[key]))
+        bad = [f"{key}: {got!r} != {want!r}" for key, got, want in checks if got != want]
+        if bad:
+            self.fail(f"{rel}: the carried spawner processor differs from the jar: {', '.join(bad)}")
+        else:
+            self.ok(f"{rel}: spawner mob {want_mobs[0]['entity']['id']} and six timing fields match the jar")
 
     # ------------------------------------------------------------------- tables
     def templates(self) -> None:
@@ -447,6 +486,44 @@ class Verifier:
         if (self.content / "data/mvs/moogs_structures/replace_vanilla.json").is_file():
             self.ok("library metadata carried inert (data/mvs/moogs_structures/replace_vanilla.json)")
 
+    def notices(self) -> None:
+        """The delivered .hmod carries the licence notices the registry records.
+
+        The registry's 0.1.0 record names the notice-carrying file (its sha256),
+        while the pin's `cargo horizon-mod build` packs only the manifest,
+        `assets/` and `data/`. A package built by the pipeline therefore has to
+        have the notices appended (tools/notice.py --recorded); this check
+        fails a plain rebuild before it can be mistaken for the recorded file.
+        """
+        packages = sorted(self.content.glob("*.hmod"))
+        if not packages:
+            self.ok("notices: no .hmod beside the content (content carry only); skipped")
+            return
+        package = packages[0]
+        record = Path(__file__).resolve().parent / "notice-entries.json"
+        if not record.is_file():
+            self.fail(f"no {record}: the notice record the package is built from is missing")
+            return
+        expected = json.loads(record.read_text()).get("package_sha256", "")
+        if not expected:
+            self.fail(f"{record} records no package_sha256")
+            return
+        with zipfile.ZipFile(package) as archive:
+            names = set(archive.namelist())
+        wanted = ("LICENSE", "COPYING", "LICENSE-NOTICE.md")
+        missing = [name for name in wanted if name not in names]
+        if missing:
+            self.fail(f"{package.name} carries no {', '.join(missing)}: the registry's "
+                      f"0.1.0 record names the notice-carrying file ({expected})")
+            return
+        digest = hashlib.sha256(package.read_bytes()).hexdigest()
+        if digest != expected:
+            self.fail(f"{package.name} sha256 {digest} is not the registry's 0.1.0 "
+                      f"record {expected} (the notices or the base build differ)")
+        else:
+            self.ok(f"notices: {package.name} carries LICENSE, COPYING and "
+                    f"LICENSE-NOTICE.md and is the registry's 0.1.0 record ({expected[:12]}...)")
+
     # --------------------------------------------------------------------- run
     def run(self) -> int:
         self.counts()
@@ -459,6 +536,7 @@ class Verifier:
         self.loot()
         self.biome_tags()
         self.leftovers()
+        self.notices()
         if self.failures:
             print(f"FAIL: {len(self.failures)} checks failed")
             return 1

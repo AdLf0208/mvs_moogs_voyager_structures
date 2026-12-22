@@ -1,0 +1,18 @@
+# Port record only - NOT shipped. The delivered package is built from content/,
+# whose horizon-mod.toml deliberately has no [native] section: this is a
+# content-only .hmod (registry kind = "mod"), and a [native] section in the
+# shipped manifest would make fetch reject it as a native package.
+# The section below records the campaign pin this package is built, checked and
+# proven at (see the newest slice in notes.md); do not build a package from this
+# root manifest.
+id = "mvs"
+name = "MoogsVoyagerStructures"
+version = "0.1.0"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

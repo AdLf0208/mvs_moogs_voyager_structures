@@ -2,7 +2,7 @@
 # Licence: GNU Lesser General Public License v3.0
 id = "mvs"
 name = "MoogsVoyagerStructures"
-version = "5.1.3"
+version = "0.1.0"
 api = "0.2"
 side = "both"
 capabilities = ["registries"]
